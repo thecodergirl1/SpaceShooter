@@ -11,10 +11,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if can_move:
 		position.z -= speed * delta
-		if position.z <= -50:
+		if position.z <= -200:
 			queue_free()
-			
+
 func destroy():
 	can_move = false
 	await get_tree().create_timer(0.4).timeout
-	queue_free()
+	queue_free() 
