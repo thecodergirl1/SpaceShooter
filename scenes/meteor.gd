@@ -5,8 +5,10 @@ var direction_x : float
 var can_move := true
 
 func _ready() -> void:
+	$meteor.material_overlay = $meteor.material_overlay.duplicate()
 	direction_x = randf_range(-1,1)
-	position.z = -15
+	position.z = -40.0
+	position.x = randf_range(-20,15)
 	var random_scale = randf_range(1,3)
 	scale = Vector3(random_scale,random_scale,random_scale)
 	speed = randf_range(3,5) 
@@ -26,3 +28,11 @@ func _on_area_entered(area: Area3D) -> void:
 	queue_free()
 	
 	
+
+
+func _on_body_entered(_player:CharacterBody3D) -> void:
+	get_tree().quit()
+
+
+func _on_visible_on_screen_notifier_3d_screen_exited() -> void:
+	queue_free()

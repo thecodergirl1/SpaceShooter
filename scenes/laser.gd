@@ -11,10 +11,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if can_move:
 		position.z -= speed * delta
-		if position.z <= -200:
-			queue_free()
+	if position.z <= -200:
+		queue_free()
 
 func destroy():
 	can_move = false
+	$Red.material_overlay.set_shader_parameter('progress',1.0)
 	await get_tree().create_timer(0.4).timeout
 	queue_free() 

@@ -143,6 +143,6 @@ layers = 2
 mesh = SubResource("ArrayMesh_0l7kg")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=230002614]
-transform = Transform3D(1, 0, 0, 0, 0.9409991, 0.33840978, 0, -0.33840978, 0.9409991, 0, 2.2303138, 3.4810824)
+transform = Transform3D(0.99948585, -0.029307067, -0.013011897, 0.030235812, 0.7262425, 0.6867734, -0.01067752, -0.6868136, 0.72675514, 0, 6.575346, 5.4774055)
 fov = 63.81267
 near = 0.08
