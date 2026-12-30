@@ -1,8 +1,15 @@
 extends Node3D
 
 var laser_scene : PackedScene = preload("res://scenes/laser.tscn")
+var meteor_scene : PackedScene = preload("res://scenes/meteor.tscn")
 
 func _on_player_shoot_laser(pos: Vector3) -> void:
 	var laser = laser_scene.instantiate() as Area3D
-	$lasers.add_child(laser)
-	laser.position = pos
+	$projectile.add_child(laser)
+	laser.position = pos + Vector3(0,0,-1.2)
+
+
+func _on_meteortimer_timeout() -> void:
+	var meteor = meteor_scene.instantiate() 
+	$projectile.add_child(meteor)
+	meteor.position = Vector3(0,0,-20)

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://def840gn2d0hs"]
 
+[ext_resource type="Script" uid="uid://b0nakypap7ulq" path="res://scenes/laser.gd" id="1_a7dhc"]
 [ext_resource type="Texture2D" uid="uid://cwbougsvfqnig" path="res://graphics/Red_Red.png" id="1_xmihv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybpk1"]
@@ -41,15 +42,16 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_01q60")
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_a7dhc"]
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xmihv"]
 data = PackedVector3Array(0, 3.7812998, 0, 0, 1.8906, -1.8906, 1.8906, 1.8906, 0, 0, -5.6719, 0, 1.8906, 1.8906, 0, 0, 1.8906, -1.8906, 0, 3.7812998, 0, 1.8906, 1.8906, 0, 0, 1.8906, 1.8906, 0, -5.6719, 0, 0, 1.8906, 1.8906, 1.8906, 1.8906, 0, 0, 3.7812998, 0, 0, 1.8906, 1.8906, -1.8906, 1.8906, 0, 0, -5.6719, 0, -1.8906, 1.8906, 0, 0, 1.8906, 1.8906, 0, 3.7812998, 0, -1.8906, 1.8906, 0, 0, 1.8906, -1.8906, 0, -5.6719, 0, 0, 1.8906, -1.8906, -1.8906, 1.8906, 0)
 
 [node name="laser" type="Area3D" unique_id=701317792]
+script = ExtResource("1_a7dhc")
 
 [node name="Red" type="MeshInstance3D" parent="." unique_id=1548736829]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, 0, 0)
 mesh = SubResource("ArrayMesh_of1pi")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1758012081]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_a7dhc")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=824185660]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_xmihv")

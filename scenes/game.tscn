@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b8i8pndl7ssvd" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://c66ld8bncc3vf" path="res://scenes/game.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dtm62roqh0bvx" path="res://scenes/meteor.tscn" id="3_lnu2h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
 sky_top_color = Color(0.5222656, 0.6181919, 0.74609375, 1)
@@ -165,6 +166,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3778434, 0)
 mesh = SubResource("BoxMesh_uwrxv")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=921704452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.863925, 0, 0)
 
 [node name="rover" type="MeshInstance3D" parent="StaticBody3D" unique_id=877833886]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -0.9146132, -7.5565243)
@@ -174,6 +176,16 @@ mesh = SubResource("ArrayMesh_6f3ip")
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -0.9146132, -7.5565243)
 shape = SubResource("ConcavePolygonShape3D_uwrxv")
 
-[node name="lasers" type="Node3D" parent="." unique_id=306522360]
+[node name="projectile" type="Node3D" parent="." unique_id=306522360]
+
+[node name="meteor" parent="." unique_id=135748776 instance=ExtResource("3_lnu2h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.473121)
+
+[node name="timers" type="Node" parent="." unique_id=541988304]
+
+[node name="meteortimer" type="Timer" parent="timers" unique_id=1652209547]
+wait_time = 0.25
+autostart = true
 
 [connection signal="shoot_laser" from="player" to="." method="_on_player_shoot_laser"]
+[connection signal="timeout" from="timers/meteortimer" to="." method="_on_meteortimer_timeout"]
