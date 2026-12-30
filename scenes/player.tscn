@@ -129,6 +129,8 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sa05r")
 
 [node name="player" type="CharacterBody3D" unique_id=639853435]
+collision_layer = 2
+collision_mask = 9
 script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=482562719]
@@ -137,6 +139,7 @@ shape = SubResource("CapsuleShape3D_u8vuu")
 
 [node name="craft_speederB" type="MeshInstance3D" parent="." unique_id=1351179091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24454302, 0)
+layers = 2
 mesh = SubResource("ArrayMesh_0l7kg")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=230002614]

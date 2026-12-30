@@ -1,13 +1,26 @@
 extends Area3D
 
-var speed := 2.0
+var speed :float
 var direction_x : float
+var can_move := true
 
 func _ready() -> void:
-	direction_x = randf_range(-1,1)
+	if can_move:
+		direction_x = randf_range(-1,1)
+		position.z = -15
+		var random_scale = randf_range(1,3)
+		scale = Vector3(random_scale,random_scale,random_scale)
+		speed = randf_range(3,5) 
 
 func _physics_process(delta: float) -> void:
 	position.z += speed * delta
 	position.x += direction_x * delta
 	rotate_x(1.5 * delta)
 	rotate_z(1.5*delta)
+
+
+func _on_area_entered(area: Area3D) -> void:
+	can_move = false
+	area.destroy()
+	await get_tree().create_timer(0.4).timeout
+	queue_free()

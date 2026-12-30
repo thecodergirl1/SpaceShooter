@@ -1,6 +1,7 @@
 extends Area3D
 
 var speed := 15
+var can_move := true
 
 func _ready() -> void:
 	scale = Vector3(0.1,0.1,0.1)
@@ -8,6 +9,12 @@ func _ready() -> void:
 	tween.tween_property(self,"scale",Vector3.ONE,0.4)
 
 func _physics_process(delta: float) -> void:
-	position.z -= speed * delta
-	if position.z <= -150:
-		queue_free()
+	if can_move:
+		position.z -= speed * delta
+		if position.z <= -50:
+			queue_free()
+			
+func destroy():
+	can_move = false
+	await get_tree().create_timer(0.4).timeout
+	queue_free()

@@ -42,10 +42,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_01q60")
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xmihv"]
-data = PackedVector3Array(0, 3.7812998, 0, 0, 1.8906, -1.8906, 1.8906, 1.8906, 0, 0, -5.6719, 0, 1.8906, 1.8906, 0, 0, 1.8906, -1.8906, 0, 3.7812998, 0, 1.8906, 1.8906, 0, 0, 1.8906, 1.8906, 0, -5.6719, 0, 0, 1.8906, 1.8906, 1.8906, 1.8906, 0, 0, 3.7812998, 0, 0, 1.8906, 1.8906, -1.8906, 1.8906, 0, 0, -5.6719, 0, -1.8906, 1.8906, 0, 0, 1.8906, 1.8906, 0, 3.7812998, 0, -1.8906, 1.8906, 0, 0, 1.8906, -1.8906, 0, -5.6719, 0, 0, 1.8906, -1.8906, -1.8906, 1.8906, 0)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pxso2"]
+radius = 0.46679688
+height = 8.2300415
 
 [node name="laser" type="Area3D" unique_id=701317792]
+collision_layer = 4
+collision_mask = 8
 script = ExtResource("1_a7dhc")
 
 [node name="Red" type="MeshInstance3D" parent="." unique_id=1548736829]
@@ -53,5 +56,5 @@ transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-
 mesh = SubResource("ArrayMesh_of1pi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=824185660]
-transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_xmihv")
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, 1.3092205e-08, 0.29951477)
+shape = SubResource("CapsuleShape3D_pxso2")

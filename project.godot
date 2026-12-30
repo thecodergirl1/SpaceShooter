@@ -209,6 +209,13 @@ laser={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+3d_physics/layer_1="terrain"
+3d_physics/layer_2="player"
+3d_physics/layer_3="laser"
+3d_physics/layer_4="meteor"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

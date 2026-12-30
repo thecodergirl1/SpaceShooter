@@ -12,4 +12,3 @@ func _on_player_shoot_laser(pos: Vector3) -> void:
 func _on_meteortimer_timeout() -> void:
 	var meteor = meteor_scene.instantiate() 
 	$projectile.add_child(meteor)
-	meteor.position = Vector3(0,0,-20)
